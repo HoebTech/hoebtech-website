@@ -13,6 +13,9 @@
   --sky:#38bdf8;
   --steel:#64748b;
   --steel-light:#94a3b8;
+  --steel-text:#8391a7;
+  --fb-blue:#6b8fdd;
+  --fb-blue-hover:#8aa7e6;
   --slate:#cbd5e1;
   --cloud:#e2e8f0;
   --white:#f8fafc;
@@ -26,30 +29,35 @@
   --container:min(1200px,90vw);
   --pad:clamp(5rem,10vw,8rem);
 }
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-font-smoothing:antialiased}
 body{font-family:var(--font-b);font-size:1.0625rem;line-height:1.7;color:var(--slate);background:var(--navy-abyss);overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
+:focus-visible{outline:3px solid var(--teal-glow);outline-offset:3px}
 
 /* ---- NAV ---- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.1rem 0;transition:all .4s ease}
-.nav.scrolled{background:rgba(6,13,23,.93);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(20,184,166,.1);padding:.65rem 0}
+/* The blur sits on a pseudo-element: backdrop-filter on .nav itself would trap the fixed mobile menu inside the bar */
+.nav::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(6,13,23,.93);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);opacity:0;transition:opacity .4s ease;pointer-events:none}
+.nav.scrolled::before{opacity:1}
+.nav.scrolled{border-bottom:1px solid rgba(20,184,166,.1);padding:.65rem 0}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;width:var(--container);margin:0 auto}
-.nav-logo{font-family:var(--font-d);font-size:1.15rem;font-weight:700;color:var(--pure);letter-spacing:-.01em;transition:.3s ease}
+.nav-logo{flex-shrink:0;white-space:nowrap;font-family:var(--font-d);font-size:1.15rem;font-weight:700;color:var(--pure);letter-spacing:-.01em;transition:.3s ease}
 .nav.scrolled .nav-logo{font-size:1.05rem}
 .nav-links{display:flex;gap:2.2rem;align-items:center}
-.nav-links a{font-family:var(--font-d);font-size:.88rem;font-weight:500;color:var(--steel-light);transition:.3s ease;position:relative}
+.nav-links a{white-space:nowrap;font-family:var(--font-d);font-size:.88rem;font-weight:500;color:var(--steel-light);transition:.3s ease;position:relative}
 .nav-links a:not(.nav-cta)::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--cyan));transition:.3s ease;border-radius:1px}
 .nav-links a:hover{color:var(--pure)}
 .nav-links a:not(.nav-cta):hover::after{width:100%}
 .nav-cta{padding:.5rem 1.3rem;background:linear-gradient(135deg,var(--teal),var(--emerald));color:var(--navy-abyss)!important;border-radius:6px;font-weight:600;transition:all .3s ease}
 .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(20,184,166,.35)}
-.nav-fb{display:inline-flex;align-items:center;gap:.5rem;color:#4267B2!important}
+.nav-fb{display:inline-flex;align-items:center;gap:.5rem;color:var(--fb-blue)!important}
 .nav-fb svg{width:1.15rem;height:1.15rem;fill:currentColor;flex-shrink:0}
-.nav-fb:hover{color:#5b82d6!important}
+.nav-fb:hover{color:var(--fb-blue-hover)!important}
 .nav-fb:not(.nav-cta)::after{display:none}
-.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;z-index:1001}
+/* 44px tap target; negative margins keep the bar height and icon position */
+.nav-toggle{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;margin:-10px -10px -10px 0;flex-shrink:0;background:none;border:none;cursor:pointer;padding:0;z-index:1001}
 .nav-toggle span{display:block;width:24px;height:2px;background:var(--slate);border-radius:2px;transition:.3s ease}
 .nav-toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
 .nav-toggle.active span:nth-child(2){opacity:0}
@@ -252,7 +260,7 @@ ul{list-style:none}
 .val p{font-size:.87rem;color:var(--steel-light);line-height:1.6}
 .about-visual{display:flex;justify-content:center;position:relative}
 .about-img-wrap{position:relative}
-.about-img-wrap img{max-width:420px}
+.about-img-wrap img{max-width:min(420px,100%)}
 .about-badge{position:absolute;bottom:-18px;left:-24px;background:var(--navy);border:1px solid rgba(20,184,166,.2);border-radius:12px;padding:1rem 1.6rem;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .about-badge .num{font-family:var(--font-d);font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--teal),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
 .about-badge .lbl{font-size:.72rem;color:var(--steel-light);margin-top:.2rem;letter-spacing:.05em}
@@ -270,24 +278,37 @@ ul{list-style:none}
 .footer{padding:2.5rem 0 2rem;border-top:1px solid rgba(20,184,166,.06)}
 .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
 .footer-logo img{height:30px;width:auto;opacity:.6}
-.footer-copy{font-size:.83rem;color:var(--steel)}
-.footer-links{display:flex;gap:2rem}
-.footer-links a{font-size:.83rem;color:var(--steel);transition:.3s ease}
+.footer-copy{font-size:.83rem;color:var(--steel-text)}
+.footer-links{display:flex;flex-wrap:wrap;gap:0 2rem}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;white-space:nowrap;font-size:.83rem;color:var(--steel-text);transition:.3s ease}
 .footer-links a:hover{color:var(--teal)}
-.footer-fb{display:inline-flex;align-items:center;gap:.4rem;color:#4267B2!important}
+.footer-fb{display:inline-flex;align-items:center;gap:.4rem;color:var(--fb-blue)!important}
 .footer-fb svg{width:1rem;height:1rem;fill:currentColor;flex-shrink:0}
-.footer-fb:hover{color:#5b82d6!important}
+.footer-fb:hover{color:var(--fb-blue-hover)!important}
 
 /* ---- REVEALS ---- */
-.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
-.reveal.vis{opacity:1;transform:translateY(0)}
+/* Hidden only while html.js is set, so content stays visible if the script fails */
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+.js .reveal.vis{opacity:1;transform:none}
 .rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
 
 /* ---- RESPONSIVE ---- */
+@media(max-width:1279px){
+  .nav-links{gap:1.2rem}
+}
+@media(max-width:1139px){
+  .nav-toggle{display:flex}
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;inset:0;padding:4.5rem 1rem 2rem;overflow-y:auto;overscroll-behavior:contain;background:rgba(6,13,23,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);align-items:center;gap:1.4rem;z-index:999}
+  /* auto margins centre the list but, unlike justify-content, keep the top reachable on short screens */
+  .nav-links.open a:first-child{margin-top:auto}.nav-links.open a:last-child{margin-bottom:auto}
+  .nav-links.open a{display:inline-flex;align-items:center;min-height:44px;flex-shrink:0;font-size:1.3rem}
+  .menu-open body{overflow:hidden}
+}
 @media(max-width:968px){
-  .hero-content{grid-template-columns:1fr;text-align:center;gap:2.5rem}
+  .hero-content{grid-template-columns:minmax(0,1fr);text-align:center;gap:2.5rem}
   .hero-text{margin:0 auto}.hero-sub{margin:0 auto 2.5rem}.hero-btns{justify-content:center}
-  .hero-visual{order:-1}.hero-logo-container{width:300px;height:300px}.hero-logo-container img{width:115%;height:115%}
+  .hero-visual{order:-1}.hero-logo-container{width:min(300px,100%);height:auto;aspect-ratio:1}.hero-logo-container img{width:115%;height:115%}
   .services-grid{grid-template-columns:1fr;max-width:500px;margin:0 auto}
   .gng-content{grid-template-columns:1fr;text-align:center}.gng-visual{order:-1}
   .gng-label{justify-content:center}.gng-features{justify-items:start;max-width:340px;margin:2rem auto 2.5rem}
@@ -298,18 +319,34 @@ ul{list-style:none}
   .evenly-content{grid-template-columns:1fr;text-align:center}.evenly-visual{order:-1}
   .evenly-label{justify-content:center}.evenly-features{justify-items:start;max-width:340px;margin:2rem auto 2.5rem}
   .evenly-text .btn{margin:0 auto}
-  .about-grid{grid-template-columns:1fr;text-align:center}.about-visual{order:-1;margin-bottom:1rem}
+  .about-grid{grid-template-columns:minmax(0,1fr);text-align:center}.about-visual{order:-1;margin-bottom:1rem}
   .values{max-width:420px;margin:2.5rem auto 0}.label{justify-content:center}
 }
 @media(max-width:768px){
-  .nav-links{display:none}
-  .nav-links.open{display:flex;flex-direction:column;position:fixed;inset:0;background:rgba(6,13,23,.97);backdrop-filter:blur(24px);justify-content:center;align-items:center;gap:2rem;z-index:999}
-  .nav-links.open a{font-size:1.3rem}.nav-toggle{display:flex}
   .gng-features{grid-template-columns:1fr}.cb-features{grid-template-columns:1fr}.evenly-features{grid-template-columns:1fr}.values{grid-template-columns:1fr}
   .shop-bar{flex-direction:column;text-align:center}.shop-bar .btn{width:100%;justify-content:center}
-  .footer-inner{flex-direction:column;text-align:center}
+  .footer-inner{flex-direction:column;text-align:center}.footer-links{justify-content:center}
 }
 @media(max-width:480px){
   .hero-btns{flex-direction:column;align-items:center}.hero-btns .btn{width:100%;justify-content:center}
   .contact-card{font-size:1rem;padding:.9rem 1.5rem}
+}
+
+/* ---- NO JAVASCRIPT ---- */
+html:not(.js) .nav::before{opacity:1}
+@media(max-width:1139px){
+  html:not(.js) .nav{position:static}
+  html:not(.js) .nav-inner{flex-wrap:wrap}
+  html:not(.js) .nav-toggle{display:none}
+  html:not(.js) .nav-links{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+  html:not(.js) .nav-links a{display:inline-flex;align-items:center;min-height:44px}
+  html:not(.js) .hero{padding-top:3rem}
+}
+
+/* ---- REDUCED MOTION ---- */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .btn:hover,.btn-arrow:hover::after,.nav-cta:hover,.svc:hover,.svc:hover .svc-icon,.val:hover,.contact-card:hover{transform:none}
 }
