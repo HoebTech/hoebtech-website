@@ -15,7 +15,7 @@
 <meta name="description" content="Software solutions, IT consulting, and venue tech support in the Triangle. Home of Game Night Guild and Crewbase.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500..800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/logo-basic.png">
 <link rel="stylesheet" href="css/style.css">
 <script>
@@ -28,315 +28,264 @@
 <!-- NAV -->
 <nav class="nav">
   <div class="nav-inner">
-    <a href="#" class="nav-logo">Hoeberlein Technologies LLC</a>
+    <a href="#" class="nav-logo"><img src="images/monogram-light.webp" width="209" height="163" alt=""><span>Hoeberlein <span class="nav-logo-sub">Technologies LLC</span></span></a>
+    <a href="tel:+19194542668" class="nav-call" aria-label="Call (919) 454-2668"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="nav-call-short">Call</span><span class="nav-call-num">(919) 454-2668</span></a>
     <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     <div class="nav-links" id="nav-links">
       <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gng">Game Night Guild</a>
       <a href="#crewbase">Crewbase</a>
       <a href="#evenly">Evenly</a>
-      <a href="#gng">Game Night Guild</a>
-      <a href="#about">About</a>
       <a href="https://store.hoebtech.com" target="_blank" rel="noopener">Shop</a>
+      <a href="https://www.facebook.com/hoebtech/" target="_blank" rel="noopener" class="nav-fb" aria-label="Follow us on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.32l-.53 3.49h-2.79v8.44C19.61 23.08 24 18.09 24 12.07z"/></svg><span>Follow us on Facebook</span></a>
       <a href="#contact" class="nav-cta">Get in Touch</a>
-      <a href="https://www.facebook.com/hoebtech/" target="_blank" rel="noopener" class="nav-fb" aria-label="Follow us on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.32l-.53 3.49h-2.79v8.44C19.61 23.08 24 18.09 24 12.07z"/></svg>Follow us on Facebook</a>
     </div>
   </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="hero-aurora"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-mountains">
-    <svg viewBox="0 0 1440 180" preserveAspectRatio="none" fill="rgba(20,184,166,.06)">
-      <polygon points="0,180 200,60 350,100 500,30 650,90 800,20 950,70 1100,40 1250,80 1440,10 1440,180"/>
-      <polygon points="0,180 100,100 300,130 480,80 650,120 850,60 1050,110 1200,70 1440,50 1440,180" fill="rgba(18,37,61,.3)"/>
-    </svg>
-  </div>
-
-  <div class="hero-content">
+  <div class="container hero-content">
     <div class="hero-text">
-      <h1>
-        <span class="line">Enterprise-Grade Tech.</span>
-        <span class="line"><span class="grad">Small Business</span> Heart.</span>
-      </h1>
+      <h1><span class="nb">Enterprise-Grade</span> Tech. <span class="hl">Small Business Heart.</span></h1>
       <p class="hero-sub">Software solutions, IT consulting, and hands-on tech support for local businesses across the Triangle. Built lean, priced right, and designed to grow with you.</p>
       <div class="hero-btns">
-        <a href="#services" class="btn btn-primary btn-arrow">Explore Services</a>
-        <a href="#contact" class="btn btn-outline">Let's Talk</a>
+        <a href="#contact" class="btn btn-moon">Let's Talk</a>
+        <a href="#services" class="btn btn-line">Explore Services</a>
       </div>
     </div>
-
-    <div class="hero-visual">
-      <div class="hero-logo-container">
-        <div class="ring ring-1"></div>
-        <div class="ring ring-2"></div>
-        <div class="ring ring-3"></div>
-        <div class="node node-1"></div>
-        <div class="node node-2"></div>
-        <div class="node node-3"></div>
-        <div class="node node-4"></div>
-        <img src="images/logo-main-2.png" alt="Hoeberlein Technologies otter logo">
-        <span class="hero-logo-label">Hoeberlein<br>Technologies LLC</span>
-      </div>
-    </div>
+    <img class="hero-otter" src="images/otter-hero.webp" width="844" height="528" alt="Hoeberlein Technologies otter logo">
   </div>
 </section>
-
-<div class="divider"></div>
 
 <!-- SERVICES -->
 <section class="services" id="services">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="label">What We Do</span>
-      <h2>Technology That Works <span class="grad-text">for You</span></h2>
+  <div class="container services-layout">
+    <div class="services-head">
+      <p class="label">What We Do</p>
+      <h2>Technology That Works for You</h2>
       <p>Your local technology partner. We find the right tools, set them up, and keep them running — whether that means off-the-shelf software, vendor solutions, or something custom-built.</p>
+      <a href="#contact" class="btn btn-ink">Get in Touch</a>
     </div>
-    <div class="services-grid">
-      <div class="svc reveal rd1">
-        <div class="svc-icon">
+    <ul class="svc-list">
+      <li class="svc">
+        <div class="svc-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
         </div>
-        <h3>Software Solutions &amp; Integration</h3>
-        <p>We help you find the right software for your business, then handle the setup, integration, and vendor coordination to get it running. Need something that doesn't exist off the shelf? We build custom solutions too — like our own Game Night Guild platform.</p>
-      </div>
-      <div class="svc reveal rd2">
-        <div class="svc-icon">
+        <div class="svc-body">
+          <h3>Software Solutions &amp; Integration</h3>
+          <p>We help you find the right software for your business, then handle the setup, integration, and vendor coordination to get it running. Need something that doesn't exist off the shelf? We build custom solutions too — like our own Game Night Guild platform.</p>
+          <a class="text-link" href="mailto:Sales@HoebTech.com?subject=Software%20solutions">Ask about software</a>
+        </div>
+      </li>
+      <li class="svc">
+        <div class="svc-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         </div>
-        <h3>Small Business Tech Consulting</h3>
-        <p>You know you need better technology but aren't sure where to start. We evaluate your needs, recommend the right tools, and handle implementation from start to finish — so you get real results without the guesswork.</p>
-      </div>
-      <div class="svc reveal rd3">
-        <div class="svc-icon">
+        <div class="svc-body">
+          <h3>Small Business Tech Consulting</h3>
+          <p>You know you need better technology but aren't sure where to start. We evaluate your needs, recommend the right tools, and handle implementation from start to finish — so you get real results without the guesswork.</p>
+          <a class="text-link" href="mailto:Sales@HoebTech.com?subject=Tech%20consulting">Ask about consulting</a>
+        </div>
+      </li>
+      <li class="svc">
+        <div class="svc-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.6 4.4L18 8l-4.4 1.6L12 14l-1.6-4.4L6 8l4.4-1.6z"/><path d="M19 14l.9 2.4L22 17l-2.1.6L19 20l-.9-2.4L16 17l2.1-.6z"/><path d="M5 15l.7 1.8L7 17l-1.3.4L5 19l-.7-1.8L3 17l1.3-.4z"/></svg>
         </div>
-        <h3>AI Consulting</h3>
-        <p>Wondering where AI fits into your business? We examine your current workflows, pinpoint where AI can save time and cut friction, and help you build new processes that put it to work — from quick wins to longer-term automation.</p>
-      </div>
-      <div class="svc reveal rd4">
-        <div class="svc-icon">
+        <div class="svc-body">
+          <h3>AI Consulting</h3>
+          <p>Wondering where AI fits into your business? We examine your current workflows, pinpoint where AI can save time and cut friction, and help you build new processes that put it to work — from quick wins to longer-term automation.</p>
+          <a class="text-link" href="mailto:Sales@HoebTech.com?subject=AI%20consulting">Ask about AI</a>
+        </div>
+      </li>
+      <li class="svc">
+        <div class="svc-icon" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         </div>
-        <h3>Bar &amp; Venue IT Support</h3>
-        <p>Hospitality runs on technology that can't go down. POS systems, networking, AV setups, and ongoing support — built from direct experience running tech for Triangle-area bars and venues.</p>
-      </div>
-    </div>
+        <div class="svc-body">
+          <h3>Bar &amp; Venue IT Support</h3>
+          <p>Hospitality runs on technology that can't go down. POS systems, networking, AV setups, and ongoing support — built from direct experience running tech for Triangle-area bars and venues.</p>
+          <a class="text-link" href="mailto:Sales@HoebTech.com?subject=Venue%20IT%20support">Ask about venue support</a>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
-
-<div class="divider"></div>
-
-<!-- MERCH SHOP STRIP -->
-<section class="shop" id="shop">
-  <div class="container">
-    <div class="shop-bar reveal">
-      <div class="shop-bar-text">
-        <span class="shop-tag">🛍 New</span>
-        <p><strong>Hoebtech merch is here.</strong> Tees, hoodies &amp; more — rep the otter.</p>
-      </div>
-      <a href="https://store.hoebtech.com" target="_blank" rel="noopener" class="btn btn-primary btn-arrow">Visit the Shop</a>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- CREWBASE -->
-<section class="cb" id="crewbase">
-  <div class="container">
-    <div class="cb-content">
-      <div class="cb-text reveal">
-        <span class="cb-label">A Hoeberlein Technologies Product</span>
-        <h2>Meet <span class="cb-grad">Crewbase</span></h2>
-        <p>An AI-powered trip-planning platform for friend groups. One link, one calendar, one chat with an assistant that actually knows what's booked — replacing the spreadsheets, group texts, and four browser tabs that group trips usually live in.</p>
-        <p>Built with the same approach we bring to every Hoeberlein Technologies product: lean, practical, and designed to solve a real problem people actually have.</p>
-        <div class="cb-features">
-          <div class="cb-feat"><span class="cb-feat-dot"></span>AI-aware shared calendar</div>
-          <div class="cb-feat"><span class="cb-feat-dot"></span>Group chat with built-in assistant</div>
-          <div class="cb-feat"><span class="cb-feat-dot"></span>Receipt-scanning expense splits</div>
-          <div class="cb-feat"><span class="cb-feat-dot"></span>Post-trip recap &amp; hall of fame</div>
-        </div>
-        <div class="cb-btns">
-          <a href="https://crewbase.hoebtech.com" target="_blank" rel="noopener" class="btn btn-primary btn-arrow">Learn More</a>
-          <a href="mailto:Sales@HoebTech.com?subject=Crewbase%20early%20access" class="btn btn-outline btn-arrow">Request Early Access</a>
-        </div>
-      </div>
-      <div class="cb-visual reveal">
-        <div class="cb-mockup">
-          <div class="cb-mockup-header">
-            <span class="cb-mockup-brand">Crewbase</span>
-            <span class="cb-mockup-status">● Live</span>
-          </div>
-          <div class="cb-mockup-msgs">
-            <div class="cb-mockup-msg">
-              <div class="cb-mockup-speaker">Frank · 6:42 PM</div>
-              <div class="cb-mockup-body">what time is dinner friday again?</div>
-            </div>
-            <div class="cb-mockup-msg cb-mockup-msg-ai">
-              <div class="cb-mockup-speaker">✦ Claude</div>
-              <div class="cb-mockup-body">St. Elmo at 7. Tom's flight gets in at 6:15 — should work, but it'll be tight after bag claim.</div>
-            </div>
-            <div class="cb-mockup-msg">
-              <div class="cb-mockup-speaker">Eric · just now</div>
-              <div class="cb-mockup-body">perfect, thanks 🙏</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- EVENLY -->
-<section class="evenly" id="evenly">
-  <div class="container">
-    <div class="evenly-content">
-      <div class="evenly-text reveal">
-        <span class="evenly-label">A Hoeberlein Technologies Product · Coming Soon</span>
-        <h2>Meet <span class="evenly-grad">Evenly</span></h2>
-        <p>Bill tracking built for couples who keep money separate. Evenly handles the transfer math, the settle-up math, and the why-was-the-bill-higher math — automatically, with an AI that actually knows your household.</p>
-        <p>Most couples keep some money separate; most apps assume you don't. Evenly is built for that exact arrangement: two personal accounts, one shared life, and the math always right.</p>
-        <div class="evenly-features">
-          <div class="evenly-feat"><span class="evenly-feat-dot"></span>Automatic transfer &amp; settle-up math</div>
-          <div class="evenly-feat"><span class="evenly-feat-dot"></span>AI-powered bill anomaly alerts</div>
-          <div class="evenly-feat"><span class="evenly-feat-dot"></span>Snap-a-photo bill capture</div>
-          <div class="evenly-feat"><span class="evenly-feat-dot"></span>Plain-English monthly insights</div>
-        </div>
-        <div class="evenly-btns">
-          <a href="https://evenly.hoebtech.com" target="_blank" rel="noopener" class="btn btn-primary btn-arrow">Learn More</a>
-          <a href="mailto:Sales@HoebTech.com?subject=Evenly%20early%20access" class="btn btn-outline btn-arrow">Request Early Access</a>
-        </div>
-      </div>
-      <div class="evenly-visual reveal">
-        <div class="evenly-mockup">
-          <div class="evenly-mockup-header">
-            <span class="evenly-mockup-brand">Evenly</span>
-            <span class="evenly-mockup-status">● On Track</span>
-          </div>
-          <div class="evenly-mockup-balance">
-            <span class="evenly-mockup-balance-label">Joint Checking</span>
-            <span class="evenly-mockup-balance-amt">$4,247<span class="evenly-mockup-cents">.18</span></span>
-            <span class="evenly-mockup-balance-sub">After this month's bills clear: $1,892</span>
-          </div>
-          <div class="evenly-mockup-bills">
-            <div class="evenly-bill"><span class="evenly-check paid"></span><span class="evenly-bill-name">Duke Energy</span><span class="evenly-bill-amt">$187.42</span></div>
-            <div class="evenly-bill"><span class="evenly-check paid"></span><span class="evenly-bill-name">Spectrum Internet</span><span class="evenly-bill-amt">$89.99</span></div>
-            <div class="evenly-bill"><span class="evenly-check"></span><span class="evenly-bill-name">AT&amp;T Wireless</span><span class="evenly-bill-amt">$142.18</span></div>
-          </div>
-          <div class="evenly-settle">
-            <span class="evenly-settle-label">Settle up</span>
-            <div class="evenly-settle-flow">
-              <span class="evenly-person aqua"></span><span>Partner</span>
-              <span class="evenly-arrow">→</span>
-              <span class="evenly-person teal"></span><span>You</span>
-              <span class="evenly-settle-amt">$47.23</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- GAME NIGHT GUILD -->
-<section class="gng" id="gng">
-  <div class="gng-bg"></div>
-  <div class="gng-glow gng-glow-1"></div>
-  <div class="gng-glow gng-glow-2"></div>
-  <div class="gng-glow gng-glow-3"></div>
-  <div class="container">
-    <div class="gng-content">
-      <div class="gng-visual reveal">
-        <div class="gng-logo-wrap">
-          <img src="images/gng-logo.png" alt="Game Night Guild logo">
-        </div>
-      </div>
-      <div class="gng-text reveal">
-        <span class="gng-label">A Hoeberlein Technologies Experience</span>
-        <h2>Meet <span class="gng-grad">Game Night Guild</span></h2>
-        <p>Interactive, Family Feud–style pub game nights at bars and community venues across the Triangle — powered by custom software built entirely in-house. High-energy entertainment that keeps patrons coming back.</p>
-        <p>Game Night Guild isn't just events. It's our technology in action — a live, revenue-generating proof of concept that prospective clients can see before signing a contract.</p>
-        <div class="gng-features">
-          <div class="gng-feat"><span class="gng-feat-dot"></span>Proprietary game engine</div>
-          <div class="gng-feat"><span class="gng-feat-dot"></span>Bars, breweries &amp; venues</div>
-          <div class="gng-feat"><span class="gng-feat-dot"></span>Triangle region events</div>
-          <div class="gng-feat"><span class="gng-feat-dot"></span>Drives repeat foot traffic</div>
-        </div>
-        <div class="gng-btns">
-          <a href="mailto:events@gamenightguild.net" class="btn btn-gng btn-arrow">Book a Game Night</a>
-          <a href="https://gamenightguild.net" target="_blank" rel="noopener" class="btn btn-gng-outline btn-arrow">Visit Website</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
 
 <!-- ABOUT -->
 <section class="about" id="about">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-text reveal">
-        <span class="label">About Us</span>
-        <h2>Built in the Triangle. <span class="grad-text">Built to Last.</span></h2>
-        <p>Hoeberlein Technologies is a Triangle-based technology company serving businesses across the region. We deliver enterprise-grade solutions without enterprise-grade pricing — built lean, priced right, and designed to grow with you.</p>
-        <p>We find and implement the right technology, consult on strategy, and provide hands-on support — all under one roof. That integrated model means you get a true technology partner, not just another vendor.</p>
-        <p>As the Triangle keeps growing, so does the demand for accessible, high-quality tech services. We're here to meet it.</p>
-        <div class="values">
-          <div class="val"><h4><span class="vi">◆</span> Lean by Design</h4><p>Low overhead means competitive pricing with strong results.</p></div>
-          <div class="val"><h4><span class="vi">◆</span> Local Roots</h4><p>Deep ties to the Triangle community.</p></div>
-          <div class="val"><h4><span class="vi">◆</span> Proof in Production</h4><p>Our own platform powers live events every week.</p></div>
-          <div class="val"><h4><span class="vi">◆</span> One-Stop Partner</h4><p>Software, consulting, and support under one umbrella.</p></div>
-        </div>
-      </div>
-      <div class="about-visual reveal">
-        <div class="about-img-wrap">
-          <img src="images/about-image.png" alt="Hoeberlein Technologies logo">
-        </div>
-      </div>
+  <div class="container about-grid">
+    <img class="about-img" src="images/about-image.webp" width="960" height="1161" loading="lazy" alt="Hoeberlein Technologies logo">
+    <div class="about-text">
+      <p class="label">About Us</p>
+      <h2>Built in the Triangle. Built to Last.</h2>
+      <p>Hoeberlein Technologies is a Triangle-based technology company serving businesses across the region. We deliver enterprise-grade solutions without enterprise-grade pricing — built lean, priced right, and designed to grow with you.</p>
+      <p>We find and implement the right technology, consult on strategy, and provide hands-on support — all under one roof. That integrated model means you get a true technology partner, not just another vendor.</p>
+      <p>As the Triangle keeps growing, so does the demand for accessible, high-quality tech services. We're here to meet it.</p>
+    </div>
+    <div class="values">
+      <div class="val"><h3>Lean by Design</h3><p>Low overhead means competitive pricing with strong results.</p></div>
+      <div class="val"><h3>Local Roots</h3><p>Deep ties to the Triangle community.</p></div>
+      <div class="val"><h3>Proof in Production</h3><p>Our own platform powers live events every week.</p></div>
+      <div class="val"><h3>One-Stop Partner</h3><p>Software, consulting, and support under one umbrella.</p></div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="container">
+    <h2 class="products-title">Also from Hoeberlein Technologies</h2>
+
+    <!-- GAME NIGHT GUILD -->
+    <article class="product gng" id="gng">
+      <img class="gng-logo" src="images/gng-logo.png" width="850" height="833" loading="lazy" alt="Game Night Guild logo">
+      <div class="product-text">
+        <p class="label">A Hoeberlein Technologies Experience</p>
+        <h3>Meet Game Night Guild</h3>
+        <p>Interactive, Family Feud–style pub game nights at bars and community venues across the Triangle — powered by custom software built entirely in-house. High-energy entertainment that keeps patrons coming back.</p>
+        <p>Game Night Guild isn't just events. It's our technology in action — a live, revenue-generating proof of concept that prospective clients can see before signing a contract.</p>
+        <ul class="feats">
+            <li>Proprietary game engine</li>
+            <li>Bars, breweries &amp; venues</li>
+            <li>Triangle region events</li>
+            <li>Drives repeat foot traffic</li>
+          </ul>
+        <div class="btns">
+          <a href="mailto:events@gamenightguild.net" class="btn btn-gng">Book a Game Night</a>
+          <a href="https://gamenightguild.net" target="_blank" rel="noopener" class="btn btn-line">Visit Website</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="product-pair">
+      <!-- CREWBASE -->
+      <article class="product cb" id="crewbase">
+        <div class="product-text">
+          <p class="label">A Hoeberlein Technologies Product</p>
+          <h3>Meet Crewbase</h3>
+          <p>An AI-powered trip-planning platform for friend groups. One link, one calendar, one chat with an assistant that actually knows what's booked — replacing the spreadsheets, group texts, and four browser tabs that group trips usually live in.</p>
+          <p>Built with the same approach we bring to every Hoeberlein Technologies product: lean, practical, and designed to solve a real problem people actually have.</p>
+          <ul class="feats">
+            <li>AI-aware shared calendar</li>
+            <li>Group chat with built-in assistant</li>
+            <li>Receipt-scanning expense splits</li>
+            <li>Post-trip recap &amp; hall of fame</li>
+          </ul>
+          <div class="btns">
+            <a href="https://crewbase.hoebtech.com" target="_blank" rel="noopener" class="btn btn-teal" aria-label="Learn More about Crewbase">Learn More</a>
+            <a href="mailto:Sales@HoebTech.com?subject=Crewbase%20early%20access" class="btn btn-line" aria-label="Request Early Access to Crewbase">Request Early Access</a>
+          </div>
+        </div>
+        <div class="cb-mockup">
+      <div class="cb-mockup-header">
+        <span class="cb-mockup-brand">Crewbase</span>
+        <span class="cb-mockup-status">● Live</span>
+      </div>
+      <div class="cb-mockup-msgs">
+        <div class="cb-mockup-msg">
+          <div class="cb-mockup-speaker">Frank · 6:42 PM</div>
+          <div class="cb-mockup-body">what time is dinner friday again?</div>
+        </div>
+        <div class="cb-mockup-msg cb-mockup-msg-ai">
+          <div class="cb-mockup-speaker">✦ Claude</div>
+          <div class="cb-mockup-body">St. Elmo at 7. Tom's flight gets in at 6:15 — should work, but it'll be tight after bag claim.</div>
+        </div>
+        <div class="cb-mockup-msg">
+          <div class="cb-mockup-speaker">Eric · just now</div>
+          <div class="cb-mockup-body">perfect, thanks 🙏</div>
+        </div>
+      </div>
+    </div>
+      </article>
+
+      <!-- EVENLY -->
+      <article class="product evenly" id="evenly">
+        <div class="product-text">
+          <p class="label">A Hoeberlein Technologies Product · Coming Soon</p>
+          <h3>Meet Evenly</h3>
+          <p>Bill tracking built for couples who keep money separate. Evenly handles the transfer math, the settle-up math, and the why-was-the-bill-higher math — automatically, with an AI that actually knows your household.</p>
+          <p>Most couples keep some money separate; most apps assume you don't. Evenly is built for that exact arrangement: two personal accounts, one shared life, and the math always right.</p>
+          <ul class="feats">
+            <li>Automatic transfer &amp; settle-up math</li>
+            <li>AI-powered bill anomaly alerts</li>
+            <li>Snap-a-photo bill capture</li>
+            <li>Plain-English monthly insights</li>
+          </ul>
+          <div class="btns">
+            <a href="https://evenly.hoebtech.com" target="_blank" rel="noopener" class="btn btn-teal" aria-label="Learn More about Evenly">Learn More</a>
+            <a href="mailto:Sales@HoebTech.com?subject=Evenly%20early%20access" class="btn btn-line" aria-label="Request Early Access to Evenly">Request Early Access</a>
+          </div>
+        </div>
+        <div class="evenly-mockup">
+      <div class="evenly-mockup-header">
+        <span class="evenly-mockup-brand">Evenly</span>
+        <span class="evenly-mockup-status">● On Track</span>
+      </div>
+      <div class="evenly-mockup-balance">
+        <span class="evenly-mockup-balance-label">Joint Checking</span>
+        <span class="evenly-mockup-balance-amt">$4,247<span class="evenly-mockup-cents">.18</span></span>
+        <span class="evenly-mockup-balance-sub">After this month's bills clear: $1,892</span>
+      </div>
+      <div class="evenly-mockup-bills">
+        <div class="evenly-bill"><span class="evenly-check paid"></span><span class="evenly-bill-name">Duke Energy</span><span class="evenly-bill-amt">$187.42</span></div>
+        <div class="evenly-bill"><span class="evenly-check paid"></span><span class="evenly-bill-name">Spectrum Internet</span><span class="evenly-bill-amt">$89.99</span></div>
+        <div class="evenly-bill"><span class="evenly-check"></span><span class="evenly-bill-name">AT&amp;T Wireless</span><span class="evenly-bill-amt">$142.18</span></div>
+      </div>
+      <div class="evenly-settle">
+        <span class="evenly-settle-label">Settle up</span>
+        <div class="evenly-settle-flow">
+          <span class="evenly-person aqua"></span><span>Partner</span>
+          <span class="evenly-arrow">→</span>
+          <span class="evenly-person teal"></span><span>You</span>
+          <span class="evenly-settle-amt">$47.23</span>
+        </div>
+      </div>
+    </div>
+      </article>
+    </div>
+
+    <!-- MERCH SHOP STRIP -->
+    <div class="shop-bar" id="shop">
+      <p><span class="shop-tag">New</span> <strong>Hoebtech merch is here.</strong> Tees, hoodies &amp; more — rep the otter.</p>
+      <a href="https://store.hoebtech.com" target="_blank" rel="noopener" class="btn btn-line">Visit the Shop</a>
+    </div>
+  </div>
+</section>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
-  <div class="container">
-    <div class="contact-inner reveal">
-      <span class="label" style="justify-content:center">Get in Touch</span>
-      <h2>Ready to <span class="grad-text">Level Up</span>?</h2>
+  <div class="container contact-inner">
+    <div class="contact-text">
+      <p class="label">Get in Touch</p>
+      <h2>Ready to Level Up?</h2>
       <p>Whether you need software solutions, AI consulting, technology guidance, venue IT support, or want to bring Game Night Guild to your space — let's talk.</p>
-      <a href="mailto:Sales@HoebTech.com" class="contact-card">✉ &nbsp;Sales@HoebTech.com</a>
-      <a href="tel:+19194542668" class="contact-card">☎ &nbsp;(919) 454-2668</a>
+      <div class="contact-ways">
+        <a href="tel:+19194542668" class="contact-card"><span>Call</span> (919) 454-2668</a>
+        <a href="mailto:Sales@HoebTech.com" class="contact-card"><span>Email</span> Sales@HoebTech.com</a>
+      </div>
       <p class="contact-detail">The Triangle, North Carolina</p>
     </div>
+    <div class="contact-otter"><img src="images/otter-float.webp" width="786" height="331" loading="lazy" alt=""></div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer class="footer">
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-logo"><img src="images/logo-bw-wide.png" alt="Hoeberlein Technologies"></div>
-      <p class="footer-copy">&copy; <span id="yr">2026</span> Hoeberlein Technologies LLC. All rights reserved.</p>
-      <div class="footer-links">
-        <a href="#services">Services</a>
-        <a href="#crewbase">Crewbase</a>
-        <a href="#evenly">Evenly</a>
-        <a href="#gng">Game Night Guild</a>
-        <a href="https://store.hoebtech.com" target="_blank" rel="noopener">Shop</a>
-        <a href="#contact">Contact</a>
-        <a href="https://www.facebook.com/hoebtech/" target="_blank" rel="noopener" class="footer-fb" aria-label="Follow us on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.32l-.53 3.49h-2.79v8.44C19.61 23.08 24 18.09 24 12.07z"/></svg>Follow us on Facebook</a>
-      </div>
+  <div class="container footer-inner">
+    <img class="footer-logo" src="images/wordmark-light.webp" width="786" height="158" loading="lazy" alt="Hoeberlein Technologies">
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gng">Game Night Guild</a>
+      <a href="#crewbase">Crewbase</a>
+      <a href="#evenly">Evenly</a>
+      <a href="https://store.hoebtech.com" target="_blank" rel="noopener">Shop</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.facebook.com/hoebtech/" target="_blank" rel="noopener" class="footer-fb" aria-label="Follow us on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.32l-.53 3.49h-2.79v8.44C19.61 23.08 24 18.09 24 12.07z"/></svg>Follow us on Facebook</a>
     </div>
+    <p class="footer-copy">&copy; <span id="yr">2026</span> Hoeberlein Technologies LLC. All rights reserved.</p>
   </div>
 </footer>
 
