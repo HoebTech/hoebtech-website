@@ -22,6 +22,33 @@
     if (e.key === 'Escape' && isOpen()) { setMenu(false); burger.focus(); }
   });
 
+  // Tabletop: the browser does not scroll a newly focused control that it counts as visible, even
+  // lying across the hinge or (Shift+Tab) under the sticky header. Move it wholly into view: above
+  // the hinge, or below if the page cannot scroll that far. Under 660px tall the header covers the
+  // hinge instead (see the CSS).
+  const header = document.querySelector('.hd');
+  document.addEventListener('focusin', (e) => {
+    const el = e.target;
+    if (el.closest('.hd, .menu, .skip') || !el.matches(':focus-visible')) return;
+    requestAnimationFrame(() => {
+      const panes = window.viewport && window.viewport.segments;
+      if (!panes || panes.length !== 2 || panes[1].top <= panes[0].bottom) return;
+      if (!matchMedia('(min-height: 660px)').matches) return;
+      const top = panes[0].bottom, bottom = panes[1].top, head = header.offsetHeight;
+      const move = (by) => scrollBy({ top: by, behavior: 'instant' });
+      const across = (box) => box.bottom > top && box.top < bottom;
+      const box = el.getBoundingClientRect();
+      if (box.height > top - head) return;
+      if (box.top < head) {
+        move(box.top - head - 8);
+      } else if (across(box)) {
+        move(box.bottom - top + 8);
+        const after = el.getBoundingClientRect();
+        if (across(after)) move(after.top - bottom - 8);
+      }
+    });
+  });
+
   // Contact topic: drives the pressed chip, the visible subject line and the mailto link.
   const chips = document.querySelectorAll('button.chip');
   const email = document.getElementById('email-link');

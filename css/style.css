@@ -206,6 +206,14 @@ a.chip{display:inline-flex;align-items:center}
   .cell h3{font-size:23px}
 }
 
+/* Short flat screens: give up some of the chip band (the chip stays whole) so both hero buttons fit */
+@media (min-width:600px) and (max-width:860px) and (min-height:480px) and (max-height:666px){
+  .art-wrap{--art-h:max(190px, 100vh - 295px)}
+}
+@media (min-width:861px) and (max-height:400px){
+  .copy{top:calc(118 * var(--u) - 14px)}
+}
+
 /* Side-by-side panes (book posture), at any width. Every column is measured from the hinge
    so that no title or button lands on it. */
 @media (horizontal-viewport-segments:2){
@@ -262,6 +270,10 @@ a.chip{display:inline-flex;align-items:center}
   .copy h1{font-size:min(36px, (var(--pane) - 36px) / 10.8)}
 }
 
+@media (horizontal-viewport-segments:2) and (max-height:400px){
+  .art{--art-w:min(210%, (100vh - 120px) / .32)}
+}
+
 /* Stacked panes (tabletop posture): the chip sits above the hinge and the words below it. */
 @media (vertical-viewport-segments:2){
   .site{--top:env(viewport-segment-bottom 0 0, 50vh);--bottom:env(viewport-segment-top 0 1, 50vh);--head:calc(max(64px, 72 * var(--u)) + 2px)}
@@ -296,9 +308,10 @@ a.chip{display:inline-flex;align-items:center}
   .art-wrap{-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent)}
   .copy{margin:calc(var(--bottom) - var(--top)) 0 0;padding:24px 22px 40px}
 
-  .svc,.abgrid,.cin{padding-top:32px}
-  .guild{padding-top:32px}
-  .svc>.intro,.abgrid .intro,.cin>.intro{min-height:calc(var(--bottom) - var(--head) - 34px)}
+  .site{--pad:clamp(12px, (var(--top) - var(--head)) * .5 - 90px, 32px);--h2:min(52px, (var(--top) - var(--head)) * .6 - 94px)}
+  .svc,.abgrid,.cin,.guild{padding-top:var(--pad)}
+  .svc>.intro>h2,.abgrid .intro>h2{font-size:var(--h2)}
+  .svc>.intro,.abgrid .intro,.cin>.intro{min-height:calc(var(--bottom) - var(--head) - var(--pad) - 2px)}
   .svc>.intro>.kick{margin-bottom:6px}
   .svcgrid{margin-top:0}
   .abgrid{grid-template-columns:minmax(0,1fr);gap:24px}
@@ -312,9 +325,16 @@ a.chip{display:inline-flex;align-items:center}
   .cell p{margin-top:8px}
 
   .feature{grid-template-columns:minmax(0,1fr);padding-top:24px}
-  .feature .intro{min-height:calc(var(--top) - var(--head) - 57px - 62px)}
+  .feature .intro{min-height:calc(var(--top) - var(--head) - var(--pad) - 25px - 62px)}
   .visit{height:58px;margin:0 0 calc(var(--bottom) - var(--top))}
   .gnglogo{order:1;max-width:300px}
+}
+@media (vertical-viewport-segments:2) and (min-height:660px) and (max-width:860px){
+  .site{--h2:min(36px, (var(--top) - var(--head)) * .6 - 100px)}
+}
+/* Keyboard focus scrolls at once, so js/main.js can move the control off the hinge afterwards */
+@media (vertical-viewport-segments:2) and (min-height:660px){
+  html:has(:focus-visible){scroll-behavior:auto}
 }
 /* Wide tabletop: keep the desktop composition, chip toward the right edge */
 @media (vertical-viewport-segments:2) and (min-width:861px) and (min-height:660px){
