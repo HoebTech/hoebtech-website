@@ -1,22 +1,47 @@
-document.addEventListener('DOMContentLoaded',()=>{
-  const nav=document.querySelector('.nav');
-  window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)},{passive:true});
+(() => {
+  const burger = document.querySelector('.burger');
+  const menu = document.getElementById('menu');
 
-  const tog=document.querySelector('.nav-toggle'),links=document.querySelector('.nav-links');
-  if(tog&&links){
-    tog.addEventListener('click',()=>{tog.classList.toggle('active');links.classList.toggle('open');document.body.style.overflow=links.classList.contains('open')?'hidden':''});
-    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{tog.classList.remove('active');links.classList.remove('open');document.body.style.overflow=''}));
-  }
+  const setMenu = (open) => {
+    menu.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  const isOpen = () => menu.classList.contains('open');
 
-  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');obs.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
-  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-
-  document.querySelectorAll('a[href^="#"]').forEach(a=>{
-    a.addEventListener('click',e=>{
-      const t=document.querySelector(a.getAttribute('href'));
-      if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-nav.offsetHeight-16,behavior:'smooth'})}
-    });
+  burger.addEventListener('click', () => setMenu(!isOpen()));
+  document.querySelector('.brand').addEventListener('click', () => setMenu(false));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) { setMenu(false); burger.focus(); }
   });
 
-  const yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
-});
+  // Contact topic: drives the pressed chip, the visible subject line and the mailto link.
+  const chips = document.querySelectorAll('button.chip');
+  const email = document.getElementById('email-link');
+  const subjectText = document.getElementById('email-subject');
+
+  const setTopic = (topic) => {
+    const subject = topic === 'General' ? 'Let’s talk' : topic + ' question';
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.topic === topic)));
+    subjectText.textContent = subject;
+    email.href = 'mailto:Sales@HoebTech.com?subject=' + encodeURIComponent(subject);
+  };
+  document.querySelectorAll('[data-topic]').forEach((el) => {
+    el.addEventListener('click', () => setTopic(el.dataset.topic));
+  });
+
+  // Arriving on a deep link: the web font can reflow the page after the browser has jumped to
+  // the section, so realign once it has loaded, unless the visitor is already moving around or
+  // this is a reload. Smooth scrolling (see .loaded in the CSS) only starts after that.
+  const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  const visit = performance.getEntriesByType('navigation')[0];
+  let moved = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) => {
+    addEventListener(type, () => { moved = true; }, { once: true, passive: true });
+  });
+  addEventListener('load', () => document.fonts.ready.then(() => {
+    if (target && !moved && visit && visit.type === 'navigate') target.scrollIntoView();
+    document.documentElement.classList.add('loaded');
+  }));
+})();
