@@ -9,6 +9,12 @@
   };
   const isOpen = () => menu.classList.contains('open');
 
+  // Dismiss a stale drawer on fold or rotation, but ignore toolbar height changes.
+  let menuWidth = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth !== menuWidth && menu.classList.contains('open')) setMenu(false);
+    menuWidth = window.innerWidth;
+  });
   burger.addEventListener('click', () => setMenu(!isOpen()));
   document.querySelector('.brand').addEventListener('click', () => setMenu(false));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
