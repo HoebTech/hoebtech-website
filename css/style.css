@@ -164,3 +164,231 @@ a.chip{display:inline-flex;align-items:center}
 .visit{font-size:15.5px;gap:.4em}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ht .pulses{display:none}.ht *{transition:none!important}}
+
+
+/* Cover displays, unfolded screens and narrow multitasking windows */
+
+@media (max-width:860px){
+  .sheet{max-height:calc(100dvh - 66px);overscroll-behavior:contain}
+  .sheet a{flex-shrink:0}
+  .btn{white-space:normal;text-align:center;overflow-wrap:anywhere}
+}
+@media (max-width:359px){
+  .acts{flex-direction:column}
+  .acts .btn{width:100%;flex:none}
+  .brand{font-size:clamp(14px,5vw,18px);white-space:normal}
+  .strip a{text-align:center}
+}
+/* Small cover screens: a shorter chip band and tighter text put both hero buttons on the first screen */
+@supports (height:1svh){
+@media (max-width:339px){
+  .art-wrap{--art-h:clamp(150px, 100svh - 440px, 230px);aspect-ratio:auto;height:var(--art-h);-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent)}
+  .art{--art-w:min(170%, (var(--art-h) - 10px) / .32);position:absolute;top:50%;left:calc(50% - var(--art-w) * .764);width:var(--art-w);margin:0;transform:translateY(-47.2%);-webkit-mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.94) 93.5%,rgba(0,0,0,.74) 96.5%,rgba(0,0,0,.3) 98.5%,transparent);mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.94) 93.5%,rgba(0,0,0,.74) 96.5%,rgba(0,0,0,.3) 98.5%,transparent)}
+  .copy{margin-top:-4px}
+  .copy p{margin-top:10px;font-size:15px;line-height:1.45}
+  .acts{gap:10px;margin-top:14px}
+  .acts .btn{height:48px}
+}
+}
+
+/* Unfolded screens with no hinge: stacked like the phone hero, with the whole chip in view.
+   The chip fills 56-97% across and 11-84% down the image; the numbers below come from that. */
+@media (min-width:600px) and (max-width:860px){
+  .art-wrap{--art-h:min(372px, max(250px, 100vh - 110px));aspect-ratio:auto;height:var(--art-h);-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent);mask-image:linear-gradient(180deg,#000 90%,transparent)}
+  .art{--art-w:min(150%, 1010px, (var(--art-h) - 40px) / .32);position:absolute;top:16px;left:calc(50% - var(--art-w) * .764);width:var(--art-w);margin:0;transform:translateY(-10.7%);-webkit-mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.94) 93.5%,rgba(0,0,0,.74) 96.5%,rgba(0,0,0,.3) 98.5%,transparent);mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.94) 93.5%,rgba(0,0,0,.74) 96.5%,rgba(0,0,0,.3) 98.5%,transparent)}
+  .copy{margin-top:-18px}
+  .copy h1{font-size:42px}
+  .copy h1 span{white-space:nowrap}
+  .copy p{max-width:520px}
+  .acts{max-width:480px}
+  .svcgrid,.feature{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  .gnglogo{order:0}
+  .cell h3{font-size:23px}
+}
+
+/* Short flat screens: give up some of the chip band (the chip stays whole) so both hero buttons fit */
+@media (min-width:600px) and (max-width:860px) and (min-height:480px) and (max-height:666px){
+  .art-wrap{--art-h:max(190px, 100vh - 295px)}
+}
+@media (min-width:861px) and (max-height:400px){
+  .copy{top:calc(118 * var(--u) - 14px)}
+}
+
+/* Side-by-side panes (book posture), at any width. Every column is measured from the hinge
+   so that no title or button lands on it. */
+@media (horizontal-viewport-segments:2){
+  .site{--pane:env(viewport-segment-right 0 0, 50vw);--hinge:calc(env(viewport-segment-left 1 0, 50vw) - var(--pane));--gut:22px;--near:14px;--cols:var(--pane) var(--hinge) minmax(0,1fr)}
+  .brand{max-width:calc(var(--pane) - var(--gut) - var(--near));white-space:normal}
+  .nav{gap:14px}
+  .nav .btn{width:auto;min-width:0;margin:0;padding:0 14px}
+  .sheet{margin-left:calc(var(--pane) + var(--hinge))}
+
+  .hero{display:grid;grid-template-columns:var(--cols);align-items:center;column-gap:0;max-width:none}
+  .copy{grid-area:1/1;position:relative;left:auto;top:auto;margin:0;padding:32px var(--near) 32px var(--gut)}
+  .copy h1{font-size:min(36px, var(--pane) * .105);line-height:1.1}
+  .copy h1 span{white-space:normal}
+  .copy p{margin-top:14px;font-size:17px;line-height:1.5;color:#e4ece8}
+  .copy p span{display:inline;white-space:normal}
+  .acts{flex-wrap:wrap;gap:12px;max-width:none;margin-top:24px}
+  .acts .btn{flex:1 1 170px;width:auto;min-width:0;height:auto;min-height:56px;padding:0 10px;font-size:16px}
+  .art-wrap{grid-area:1/3;aspect-ratio:auto;height:auto;margin:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 9%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 9%,#000 86%,transparent)}
+  .art-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000,transparent 6%)}
+  .art{--art-w:min(210%, (100vh - 96px) / .32);position:relative;top:auto;left:auto;width:var(--art-w);margin-left:calc(50% - var(--art-w) * .764);transform:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.94) 93.5%,rgba(0,0,0,.74) 96.5%,rgba(0,0,0,.3) 98.5%,transparent);mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.94) 93.5%,rgba(0,0,0,.74) 96.5%,rgba(0,0,0,.3) 98.5%,transparent)}
+
+  .strip{grid-template-columns:calc(var(--pane) / 2) calc(var(--pane) / 2) var(--hinge) minmax(0,1fr) minmax(0,1fr);max-width:none;padding:0}
+  .strip a{min-width:0;padding-left:4px;padding-right:4px}
+  .strip a:nth-child(3){grid-column:4}
+  .strip a:nth-child(3)::before{display:none}
+  .strip a:nth-child(n+3){border-top:0}
+
+  .svc,.abgrid,.ftin{max-width:none;padding-left:0;padding-right:0}
+  .svc>.intro{margin-left:var(--gut);max-width:calc(var(--pane) - var(--gut) - var(--near))}
+  .svc>.intro>h2{font-size:clamp(34px, var(--pane) * .09, 52px)}
+  .svc>.intro>.lead{max-width:none}
+  .svcgrid,.abgrid,.ftin{grid-template-columns:var(--cols);column-gap:0}
+  .cell:nth-child(odd){grid-column:1;padding-left:var(--gut);padding-right:var(--near)}
+  .cell:nth-child(even){grid-column:3;padding-left:var(--near);padding-right:var(--gut);border-left:0}
+  .abgrid>:first-child{padding:0 var(--near) 0 var(--gut)}
+  .map{grid-column:3;width:calc(100% - 2 * var(--gut))}
+
+  .guild{max-width:none;padding-left:var(--gut);padding-right:var(--gut)}
+  .feature{grid-template-columns:calc(var(--pane) - var(--gut) - 23px - var(--near)) minmax(0,1fr);column-gap:calc(var(--hinge) + 2 * var(--near));padding:28px 22px}
+  .gnglogo{order:0}
+  .visit{white-space:normal;text-align:center}
+
+  .cin{max-width:none;padding-left:var(--gut);padding-right:calc(100% - var(--pane) + var(--near))}
+  .reach .btn{padding:0 8px;gap:.4em;font-size:min(19px, var(--pane) * .06)}
+
+  .ftin{display:grid}
+  .ftid{grid-column:1;padding:0 var(--near) 0 var(--gut)}
+  .ftid img{width:80px}
+  .ftnav{grid-column:3;padding:0 var(--gut) 0 var(--near)}
+}
+
+/* Wider book panes hold each half of the headline on one line (10.8 = longest line's width per font pixel) */
+@media (horizontal-viewport-segments:2) and (min-width:780px){
+  .copy h1{font-size:min(36px, (var(--pane) - 36px) / 10.8)}
+}
+
+@media (horizontal-viewport-segments:2) and (max-height:400px){
+  .art{--art-w:min(210%, (100vh - 120px) / .32)}
+}
+
+/* Stacked panes (tabletop posture): the chip sits above the hinge and the words below it. */
+@media (vertical-viewport-segments:2){
+  .site{--top:env(viewport-segment-bottom 0 0, 50vh);--bottom:env(viewport-segment-top 0 1, 50vh);--head:calc(max(64px, 72 * var(--u)) + 2px)}
+  .sheet a{flex-shrink:0}
+
+  .hero{display:block;max-width:none}
+  .art-wrap{--art-h:max(0px, var(--top) - var(--head));aspect-ratio:auto;height:var(--art-h);margin:0}
+  .art{--art-w:min(200%, 1200px, (var(--art-h) - 8px) / .32);position:absolute;top:50%;left:calc(50% - var(--art-w) * .764);width:var(--art-w);margin:0;transform:translateY(-47.2%);-webkit-mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.94) 93.5%,rgba(0,0,0,.74) 96.5%,rgba(0,0,0,.3) 98.5%,transparent);mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.94) 93.5%,rgba(0,0,0,.74) 96.5%,rgba(0,0,0,.3) 98.5%,transparent)}
+  .copy{position:relative;left:auto;top:auto}
+  .copy h1{font-size:min(42px, 10.8cqw);line-height:1.08}
+  .copy h1 span{white-space:normal}
+  .copy p{max-width:520px;margin-top:14px;font-size:17px;line-height:1.5;color:#e4ece8}
+  .copy p span{display:inline;white-space:normal}
+  .acts{flex-wrap:wrap;gap:12px;max-width:480px;margin-top:22px}
+  .acts .btn{flex:1 1 150px;width:auto;min-width:0;height:auto;min-height:56px;font-size:16px}
+
+  /* Title and action first, so each lands together */
+  .cell>div,.feature>div{display:flex;flex-direction:column}
+  .cell p,.cell ul,.feature .lead{order:1}
+  .cell .more,.visit{align-self:flex-start}
+  .cell .more{margin-top:4px}
+}
+@media (vertical-viewport-segments:2) and (min-width:600px){
+  .reach{flex-direction:row}
+}
+
+/* Tabletop with room above the hinge. Jumping to a section puts its title and action above the
+   hinge and everything else below it: each block above is sized from the hinge's position. */
+@media (vertical-viewport-segments:2) and (min-height:660px){
+  .js .sheet{max-height:calc(var(--top) - var(--head));overscroll-behavior:contain}
+  .art{--art-w:min(200%, 1200px, (var(--art-h) - 24px) / .32)}
+  .art-wrap{-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent)}
+  .copy{margin:calc(var(--bottom) - var(--top)) 0 0;padding:24px 22px 40px}
+
+  .site{--pad:clamp(12px, (var(--top) - var(--head)) * .5 - 90px, 32px);--h2:min(52px, (var(--top) - var(--head)) * .6 - 94px)}
+  .svc,.abgrid,.cin,.guild{padding-top:var(--pad)}
+  .svc>.intro>h2,.abgrid .intro>h2{font-size:var(--h2)}
+  .svc>.intro,.abgrid .intro,.cin>.intro{min-height:calc(var(--bottom) - var(--head) - var(--pad) - 2px)}
+  .svc>.intro>.kick{margin-bottom:6px}
+  .svcgrid{margin-top:0}
+  .abgrid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .values{margin-top:0}
+  .intro+.topic-label{margin-top:12px}
+
+  .cell,.cell:nth-child(even){grid-template-columns:minmax(0,1fr);row-gap:12px;padding-top:20px;padding-bottom:28px}
+  .cell>svg{width:auto;height:48px;margin:0;justify-self:start}
+  .cell h3{font-size:23px;line-height:28px;white-space:nowrap}
+  .cell .more{margin-bottom:calc(var(--bottom) - var(--head) - 156px)}
+  .cell p{margin-top:8px}
+
+  .feature{grid-template-columns:minmax(0,1fr);padding-top:24px}
+  .feature .intro{min-height:calc(var(--top) - var(--head) - var(--pad) - 25px - 62px)}
+  .visit{height:58px;margin:0 0 calc(var(--bottom) - var(--top))}
+  .gnglogo{order:1;max-width:300px}
+}
+@media (vertical-viewport-segments:2) and (min-height:660px) and (max-width:860px){
+  .site{--h2:min(36px, (var(--top) - var(--head)) * .6 - 100px)}
+}
+/* Keyboard focus scrolls at once, so js/main.js can move the control off the hinge afterwards */
+@media (vertical-viewport-segments:2) and (min-height:660px){
+  html:has(:focus-visible){scroll-behavior:auto}
+}
+/* Wide tabletop: keep the desktop composition, chip toward the right edge */
+@media (vertical-viewport-segments:2) and (min-width:861px) and (min-height:660px){
+  .art{left:calc(100% - var(--art-w));-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+}
+
+/* Short tabletop: each half is too small to share. The header covers the top pane and the hinge,
+   and the page scrolls only in the bottom pane, so nothing is ever read across the fold.
+   The top pane holds the brand, navigation, chip and open menu. */
+@media (vertical-viewport-segments:2) and (max-height:659.98px){
+  html{scroll-padding-top:env(viewport-segment-top 0 1, 0px)}
+  .ht main,.ht section,.ht [data-anchor]{scroll-margin-top:0}
+  .hd{height:var(--bottom);align-items:flex-start;border:0;background:linear-gradient(var(--mint),var(--mint)) 0 calc(var(--head) - 2px) / 100% 2px no-repeat #000}
+  .brand,.nav,.burger{margin-top:calc((var(--head) - 46px) / 2)}
+  .art-wrap{position:fixed;top:var(--head);left:0;right:0;z-index:31;-webkit-mask-image:linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent)}
+
+  .js .menu{position:fixed;top:var(--head);left:0;right:0;z-index:32}
+  .js .sheet{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;max-height:calc(var(--top) - var(--head));overscroll-behavior:contain;padding:0 20px}
+  .js .sheet a{min-height:44px;margin:0;font-size:17px}
+
+  .copy{display:flex;flex-direction:column;margin:0;padding:10px 22px 16px}
+  .copy h1{font-size:26px;line-height:1.12}
+  .copy p{order:1;max-width:none;margin-top:8px;font-size:15px}
+  .acts{margin-top:8px}
+  .acts .btn{min-height:44px}
+
+  .strip a{height:60px;min-height:0;flex-direction:row;gap:8px;padding:0 4px;font-size:14px}
+  .strip svg{width:28px;min-width:0}
+
+  .ht h2,.cin h2{font-size:28px}
+  .kick{margin-bottom:4px;font-size:14px}
+  .lead{margin-top:6px;font-size:15px}
+  .svc,.abgrid{padding-top:12px;padding-bottom:20px}
+  .svcgrid,.values{margin-top:12px}
+  .abgrid{gap:16px}
+  .cell,.cell:nth-child(even){grid-template-columns:minmax(0,1fr);row-gap:0;padding-top:12px;padding-bottom:16px}
+  .cell>svg{display:none}
+  .cell h3{font-size:22px}
+  .cell p{margin-top:4px}
+
+  .guild{padding-top:8px;padding-bottom:16px}
+  .feature{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px 16px 16px}
+  .visit{min-height:44px;margin-top:8px}
+  .gnglogo{order:1;max-width:200px}
+
+  .cin{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;column-gap:14px;padding-top:8px;padding-bottom:48px}
+  .cin>.intro{display:contents}
+  .cin .kick{margin:0}
+  .topic-label{margin:0;font-size:14px}
+  /* One row that swipes sideways when narrow, so email and call stay on screen. Padding leaves room for focus rings. */
+  .cin .chips{flex:0 0 calc(100% + 10px);flex-wrap:nowrap;overflow-x:auto;max-width:none;gap:8px;margin:-1px -5px -5px;padding:5px}
+  .cin .chip{flex:none;padding:0 14px;white-space:nowrap}
+  .reach{flex:0 0 100%;flex-direction:row;gap:12px;margin-top:8px}
+  .reach .btn{min-height:44px;font-size:17px}
+  .cin>.intro>.lead,.cin>.subj{order:1;flex:0 0 100%}
+  .bgart{opacity:.22}
+}
